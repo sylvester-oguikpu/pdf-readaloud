@@ -49,8 +49,12 @@ to a whole book: start from the current page, follow along in Preview, stop and 
 ### With Homebrew
 
 ```
-brew install sylvester-oguikpu/tap/pdf-readaloud
+brew tap sylvester-oguikpu/tap
+brew trust sylvester-oguikpu/tap
+brew install pdf-readaloud
 ```
+
+Recent Homebrew versions only load formulae from taps you have trusted, which is what the second line does.
 
 ### From source
 

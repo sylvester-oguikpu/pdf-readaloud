@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installs pdf-readaloud from source: builds into ./build and links ~/.local/bin/pdf-readaloud.
-# Rerun after changing the code. For Homebrew, use `brew install sylvester-oguikpu/tap/pdf-readaloud` instead.
+# Rerun after changing the code. For Homebrew, see the README.
 set -euo pipefail
 cd "$(dirname "$0")"
 ./build.sh "$PWD/build"
@@ -9,7 +9,7 @@ ln -sfn "$PWD/build/bin/pdf-readaloud" "$HOME/.local/bin/pdf-readaloud"
 echo "linked ~/.local/bin/pdf-readaloud"
 
 pid=$(cat "$HOME/Library/Application Support/pdf-readaloud/reader.pid" 2>/dev/null || true)
-if [[ -n "$pid" ]] && ps -o args= -p "$pid" 2>/dev/null | grep -q 'pdf-readaloud-reader\.js'; then
+if [[ -n "$pid" ]] && grep -q 'pdf-readaloud-reader\.js' <<<"$(ps -o args= -p "$pid" 2>/dev/null)"; then
   echo "Reading is in progress, so the menu app was not restarted. Run 'pdf-readaloud menu' later."
 else
   pkill -x ReadAloudMenu || true
