@@ -1,0 +1,25 @@
+#!/bin/bash
+# pdf-readaloud: reads the PDF open in macOS Preview aloud. See README.md.
+set -euo pipefail
+here="$(dirname "$(readlink -f "$0")")"
+libexec="$here/../libexec"
+
+usage() {
+  cat <<USAGE
+usage: pdf-readaloud <command>
+  toggle    start reading Preview's current page, or stop if reading
+  faster    speed up by 10 words per minute
+  slower    slow down by 10 words per minute
+  menu      open the menu bar app
+  version   print the version
+USAGE
+}
+
+case "${1:-}" in
+  toggle) exec "$libexec/toggle.sh" ;;
+  faster | slower) exec "$libexec/speed.sh" "$1" ;;
+  menu) exec open "$libexec/PDF Read Aloud.app" ;;
+  version) cat "$libexec/VERSION" ;;
+  -h | --help | help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac

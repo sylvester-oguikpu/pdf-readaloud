@@ -1,0 +1,81 @@
+name: Bug report
+description: Something doesn't read, reads the wrong text, or the app misbehaves.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't attach the PDF itself if you don't have the right to share it.
+        Describing the layout (columns, footnotes, code listings) or quoting a few lines is enough.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you hear or see? For wrong text, quote what was read and what the page shows.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. Open a PDF in Preview on page ...
+        2. Press ⌃⌥S
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: pdf-readaloud version
+      description: Output of `pdf-readaloud version`.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: Apple menu > About This Mac.
+      placeholder: "macOS 27.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How you installed it
+      options:
+        - Homebrew
+        - From source (install.sh)
+    validations:
+      required: true
+  - type: input
+    id: voice
+    attributes:
+      label: System voice
+      description: System Settings > Accessibility > Spoken Content > System Voice.
+      placeholder: "Siri Voice 1"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines
+      description: |
+        The last lines of `~/Library/Logs/pdf-readaloud.log` around the problem
+        (`tail -20 ~/Library/Logs/pdf-readaloud.log`). Remove any file paths or book titles you'd rather not share.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this hasn't been reported.
+          required: true
+        - label: The menu bar app doesn't show "Needs Accessibility permission".
+          required: false
