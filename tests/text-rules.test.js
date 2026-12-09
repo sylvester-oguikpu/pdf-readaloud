@@ -46,6 +46,16 @@ check('nothing to carry when text ends a sentence', splitAtLastSentenceEnd('All 
 check('pauses after comma and full stop', addPauses('Security matters, and it starts. Next'), 'Security matters, [[slnc 250]] and it starts. [[slnc 500]] Next');
 check('numbers are left alone', addPauses('It cost 1,000 in 2019.18 terms'), 'It cost 1,000 in 2019.18 terms');
 
+// removeCitations
+check('single citation before a full stop', removeCitations('to become [11].'), 'to become.');
+check('citation mid-sentence', removeCitations('as shown [3] in the study'), 'as shown in the study');
+check('list of citations', removeCitations('several sources [3, 7, 12] agree'), 'several sources agree');
+check('range of citations', removeCitations('see [4-6] and [8–9].'), 'see and.');
+check('adjacent citations', removeCitations('widely used [1][2], so'), 'widely used, so');
+check('citation after a comma keeps the comma', removeCitations('first [2], then'), 'first, then');
+check('non-numeric brackets are kept', removeCitations('the [sic] word and [Figure 2]'), 'the [sic] word and [Figure 2]');
+check('array index is kept', removeCitations('items[0] is first'), 'items[0] is first');
+
 // replaceLinks
 check('URL becomes link and keeps the full stop', replaceLinks('See https://oreil.ly/wJFVn. Then go.'), 'See link. Then go.');
 check('www address in brackets', replaceLinks('(www.example.com)'), '(link)');

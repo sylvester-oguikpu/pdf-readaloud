@@ -15,7 +15,7 @@ before speaking.
 
 - Starts from Preview's current page; nothing to select.
 - Joins wrapped lines and hyphenated words; drops page numbers, running headers, footnotes and footnote markers;
-  reads headings as their own sentence and web addresses as "link".
+  skips numbered citations like [11]; reads headings as their own sentence and web addresses as "link".
 - Natural pauses after commas and sentence ends.
 - Turns Preview's pages while Preview is in front, without ever typing into another app.
 - Remembers your place in each book.

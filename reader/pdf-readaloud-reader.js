@@ -147,6 +147,11 @@ function addPauses(text) {
 }
 
 // Web addresses are said as "link"; trailing punctuation is kept so sentence pauses survive.
+// Numbered citations such as [11], [3, 7] or [4-6]. A leading space is required so code like items[0] is kept.
+function removeCitations(text) {
+  return text.replace(/\s+(?:\[\d+(?:\s*[,\u2013-]\s*\d+)*\])+/g, '');
+}
+
 function replaceLinks(text) {
   return text.replace(/\b(?:https?:\/\/|www\.)\S+?(?=[.,;:!?)"”]*(?:\s|$))/g, 'link');
 }
@@ -166,7 +171,7 @@ function currentWordsPerMinute() {
 }
 
 function speak(text) {
-  writeText(SPEECH_FILE, addPauses(replaceLinks(text)));
+  writeText(SPEECH_FILE, addPauses(replaceLinks(removeCitations(text))));
   const voiceOption = VOICE ? `-v ${quote(VOICE)} ` : '';
   const wordsPerMinute = currentWordsPerMinute();
   const rateOption = wordsPerMinute ? `-r ${wordsPerMinute} ` : '';

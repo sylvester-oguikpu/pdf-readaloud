@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Numbered citations such as [11], [3, 7] or [4-6] are no longer read aloud.
+
 ## 1.0.0 (2026-12-06)
 
 First public release.
